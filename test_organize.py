@@ -1,6 +1,6 @@
 import unittest
 
-from organize import category_for
+from organize import category_for, is_hidden
 
 
 class TestCategoryFor(unittest.TestCase):
@@ -23,6 +23,15 @@ class TestCategoryFor(unittest.TestCase):
     def test_double_extension_uses_last_part(self):
         self.assertEqual(category_for("backup.tar.gz"), "Archives")
 
+class TestIsHidden(unittest.TestCase):
 
+    def test_dotfile_is_hidden(self):
+        self.assertTrue(is_hidden(".bashrc"))
+
+    def test_normal_file_is_not_hidden(self):
+        self.assertFalse(is_hidden("report.pdf"))
+
+    def test_dot_in_middle_is_not_hidden(self):
+        self.assertFalse(is_hidden("my.file.txt"))
 if __name__ == "__main__":
     unittest.main()

@@ -14,3 +14,5 @@ def category_for(filename):
         if extension in extensions:
             return category
     return "Other"
+def is_hidden(filename):
+        return filename.startswith(".")
