@@ -14,5 +14,18 @@ def category_for(filename):
         if extension in extensions:
             return category
     return "Other"
+
+
 def is_hidden(filename):
-        return filename.startswith(".")
+    return filename.startswith(".")
+
+
+def unique_path(path):
+    if not path.exists():
+        return path
+    counter = 1
+    while True:
+        candidate = path.with_name(f"{path.stem}_{counter}{path.suffix}")
+        if not candidate.exists():
+            return candidate
+        counter += 1
