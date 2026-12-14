@@ -24,3 +24,8 @@ It uses only the Python standard library.
     python3 -m unittest -v
 
 See SPEC.md for the full specification and NOTES.md for project notes.
+
+## Example output
+
+A real run of the tests and the program is saved in
+[docs/demo-output.txt](docs/demo-output.txt).

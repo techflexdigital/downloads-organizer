@@ -1,0 +1,50 @@
+$ python3 -m unittest -v
+test_document_extension (test_organize.TestCategoryFor.test_document_extension) ... ok
+test_double_extension_uses_last_part (test_organize.TestCategoryFor.test_double_extension_uses_last_part) ... ok
+test_image_extension (test_organize.TestCategoryFor.test_image_extension) ... ok
+test_no_extension_goes_to_other (test_organize.TestCategoryFor.test_no_extension_goes_to_other) ... ok
+test_unknown_extension_goes_to_other (test_organize.TestCategoryFor.test_unknown_extension_goes_to_other) ... ok
+test_uppercase_extension (test_organize.TestCategoryFor.test_uppercase_extension) ... ok
+test_dot_in_middle_is_not_hidden (test_organize.TestIsHidden.test_dot_in_middle_is_not_hidden) ... ok
+test_dotfile_is_hidden (test_organize.TestIsHidden.test_dotfile_is_hidden) ... ok
+test_normal_file_is_not_hidden (test_organize.TestIsHidden.test_normal_file_is_not_hidden) ... ok
+test_existing_name_gets_suffix_1 (test_organize.TestUniquePath.test_existing_name_gets_suffix_1) ... ok
+test_file_without_extension (test_organize.TestUniquePath.test_file_without_extension) ... ok
+test_suffix_keeps_counting (test_organize.TestUniquePath.test_suffix_keeps_counting) ... ok
+test_unused_name_is_returned_unchanged (test_organize.TestUniquePath.test_unused_name_is_returned_unchanged) ... ok
+test_dry_run_moves_nothing (test_organize_folder.TestOrganizeFolder.test_dry_run_moves_nothing) ... ok
+test_existing_file_is_never_overwritten (test_organize_folder.TestOrganizeFolder.test_existing_file_is_never_overwritten) ... ok
+test_hidden_files_are_ignored (test_organize_folder.TestOrganizeFolder.test_hidden_files_are_ignored) ... ok
+test_moves_file_into_category_folder (test_organize_folder.TestOrganizeFolder.test_moves_file_into_category_folder) ... ok
+test_returns_summary_counts (test_organize_folder.TestOrganizeFolder.test_returns_summary_counts) ... ok
+test_subfolders_are_not_entered (test_organize_folder.TestOrganizeFolder.test_subfolders_are_not_entered) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.008s
+
+OK
+
+$ python3 organize.py FOLDER --dry-run
+Would organize 4 file(s):
+  Documents: 2
+  Images: 1
+  Other: 1
+
+$ python3 organize.py FOLDER
+Organized 4 file(s):
+  Documents: 2
+  Images: 1
+  Other: 1
+
+$ find . | sort   (inside FOLDER)
+.
+./Documents
+./Documents/notes.txt
+./Documents/report.pdf
+./.hidden
+./Images
+./Images/photo.JPG
+./Other
+./Other/song.mp3
+./sub
+./sub/inner.pdf
