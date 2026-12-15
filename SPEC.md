@@ -54,5 +54,5 @@ category subfolders based on their file extension.
 - Given an empty folder, the program prints a summary of zero files and
   does not crash.
 END
-- Given ___, after running, ___.
-- Given ___, after running, ___.
+- Given a folder containing `photo.JPG` and `photo.jpg`, after running, `Images` holds both files, neither renamed.
+- Given the folder after one run, containing only the `Images` folder, after running again, the program printed `Organized 0 file(s):` and moved nothing.
