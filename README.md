@@ -29,3 +29,17 @@ See SPEC.md for the full specification and NOTES.md for project notes.
 
 A real run of the tests and the program is saved in
 [docs/demo-output.txt](docs/demo-output.txt).
+
+## Custom categories (--config)
+
+Add your own file types with a JSON file that maps extensions to category
+names:
+
+    {"psd": "Design", "py": "Code"}
+
+Run it with:
+
+    python3 organize.py FOLDER --config types.json
+
+A custom mapping overrides a built-in one. If the config file is missing or
+invalid, the program stops with an error and moves nothing.
