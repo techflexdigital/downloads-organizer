@@ -51,3 +51,17 @@ A failing test ("red") gives you evidence. "I think it works" gives you only a b
 4. When you move a file, it leaves the old place and exists only in the new one. When you copy it, the original stays where it was and a second copy is created.
 5. --dry-run protects me from moving files wrongly, because it only reports what would happen and changes nothing. I would use it when I run the tool on a folder for the first time, or when I want to check the plan before the real run.
 6. I use a practice folder because if my code has a bug, only throwaway files get messed up and my real files in ~/Downloads stay safe.
+
+## Part 2: Understanding the problem
+
+## Part 10: Questions before coding --config
+- Missing file: --config is optional, but if the user passes a path and the
+  file is missing, that is probably a typo, so the program fails with a clear
+  message and moves nothing.
+- Invalid JSON: fail loudly and name the file (and the line if possible).
+  Silently ignoring it would make the user think their mappings applied.
+  Stop before any file moves.
+- Custom overriding built-in: yes. The user's explicit choice is more specific
+  than a default; otherwise a custom jpg -> Photos would be pointless.
+
+## Part 7: Breaking it on purpose

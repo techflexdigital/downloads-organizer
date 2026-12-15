@@ -84,9 +84,6 @@ def load_config(path):
 
 def print_summary(summary, dry_run):
     total = sum(summary.values())
-    if total == 0:
-        print("No files to organize.")
-        return
     action = "Would organize" if dry_run else "Organized"
     print(f"{action} {total} file(s):")
     for category in sorted(summary):
