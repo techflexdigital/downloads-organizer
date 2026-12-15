@@ -65,3 +65,12 @@ A failing test ("red") gives you evidence. "I think it works" gives you only a b
   than a default; otherwise a custom jpg -> Photos would be pointless.
 
 ## Part 7: Breaking it on purpose
+
+## Part 8: Log of help from Claude
+
+Date | What I was stuck on | What I learned | How I know it works now
+--- | --- | --- | ---
+14 Dec | VirtualBox failed to install with a DKMS error | The compile worked but the old VirtualBox 7.0.16 could not link against a newer kernel; a newer VirtualBox from Oracle's repo fixed it | The VirtualBox modules showed as loaded and VBoxManage printed version 7.2.22
+14 Dec | IndentationError in organize.py | Python needs a real indented statement after a def line, and a comment does not count | python3 -m unittest passed all tests
+15 Dec | git push was rejected | GitHub had a commit I made in the browser, so I rebased my commits on top of it | git log showed one straight line and the push was accepted
+15 Dec | The terminal got stuck in a pager | Git shows long output in less, and q exits it | The normal prompt came back
