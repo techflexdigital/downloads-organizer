@@ -35,6 +35,8 @@ def unique_path(path):
 
 def organize_folder(folder, dry_run=False):
     folder = Path(folder)
+    if not folder.is_dir():
+        raise ValueError(f"not a folder: {folder}")
     summary = {}
     for item in sorted(folder.iterdir()):
         if not item.is_file():
@@ -43,7 +45,9 @@ def organize_folder(folder, dry_run=False):
             continue
         category = category_for(item.name)
         destination = unique_path(folder / category / item.name)
-        if not dry_run:
+        if dry_run:
+            print(f"Would move {item.name} -> {category}/{destination.name}")
+        else:
             destination.parent.mkdir(exist_ok=True)
             shutil.move(str(item), str(destination))
         summary[category] = summary.get(category, 0) + 1
