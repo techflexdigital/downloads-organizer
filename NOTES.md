@@ -66,18 +66,11 @@ A failing test ("red") gives you evidence. "I think it works" gives you only a b
 
 ## Part 7: Breaking it on purpose
 1. README (no extension): I made a file called README with no extension.
-   It went to ___ because ___. I think this is correct / not correct
-   because ___.
-2. Folder that does not exist: The program printed ___ and exited with
-   code ___, with no ___. Before my fix, calling organize_folder directly
-   crashed with ___. I fixed it by ___ and added a test.
-3. Running twice: The second time, the program ___ because the category
-   folders are ___ and the tool skips them.
-4. photo.JPG and photo.jpg together: Both ended up in ___ because Linux
-   treats names with different capital letters as ___. On Windows or macOS
-   this would be different because ___.
-5. archive.tar.gz: It went to ___ because the tool only looks at the
-   ___ part of the name.
+   It went to Other (the fallback folder) because it has no extension, so no mapping matches. I think this is correct because an unknown file type shouldn't be guessed at, and a catch-all folder keeps it from being lost or left behind.
+2. Folder that does not exist: The program printed "not a folder: <path>" and exited with code 2, with no traceback. Before my fix, calling organize_folder directly crashed with FileNotFoundError. I fixed it by checking is_dir() at the start and raising a ValueError if the path isn't a folder, and added a test.
+3. Running twice: The second time, the program did nothing (moved no files) because the category folders are directories, not files, and the tool skips them.
+4. photo.JPG and photo.jpg together: Both ended up in Images because Linux treats names with different capital letters as different files. On Windows or macOS this would be different because the file system ignores capitalization, so the two names would collide, and unique_path would give the second file a free name instead of overwriting the first.
+5. archive.tar.gz: It went to Archives because the tool only looks at the last extension (.gz) part of the name.
 
 Fixes: only case 2 was a real bug, and I fixed it with a new test. The
 other four already worked, and the tests now prove it.
