@@ -53,6 +53,5 @@ category subfolders based on their file extension.
 - Given --dry-run, no file moves, and the summary still prints.
 - Given an empty folder, the program prints a summary of zero files and
   does not crash.
-END
 - Given a folder containing `photo.JPG` and `photo.jpg`, after running, `Images` holds both files, neither renamed.
 - Given the folder after one run, containing only the `Images` folder, after running again, the program printed `Organized 0 file(s):` and moved nothing.
