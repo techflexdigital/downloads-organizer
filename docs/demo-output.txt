@@ -1,4 +1,28 @@
 $ python3 -m unittest -v
+test_builtin_still_applies_when_custom_given (test_config.TestCategoryForCustom.test_builtin_still_applies_when_custom_given) ... ok
+test_custom_adds_a_new_type (test_config.TestCategoryForCustom.test_custom_adds_a_new_type) ... ok
+test_custom_overrides_builtin (test_config.TestCategoryForCustom.test_custom_overrides_builtin) ... ok
+test_no_custom_behaves_as_before (test_config.TestCategoryForCustom.test_no_custom_behaves_as_before) ... ok
+test_cli_applies_config (test_config.TestConfigCli.test_cli_applies_config) ... ok
+test_cli_invalid_config_exits_2_and_moves_nothing (test_config.TestConfigCli.test_cli_invalid_config_exits_2_and_moves_nothing) ... ok
+test_cli_missing_config_exits_2_and_moves_nothing (test_config.TestConfigCli.test_cli_missing_config_exits_2_and_moves_nothing) ... ok
+test_invalid_json_error_names_the_file (test_config.TestLoadConfig.test_invalid_json_error_names_the_file) ... ok
+test_json_that_is_not_an_object_raises (test_config.TestLoadConfig.test_json_that_is_not_an_object_raises) ... ok
+test_keys_are_lowercased_and_dot_stripped (test_config.TestLoadConfig.test_keys_are_lowercased_and_dot_stripped) ... ok
+test_missing_file_raises (test_config.TestLoadConfig.test_missing_file_raises) ... ok
+test_non_text_value_raises (test_config.TestLoadConfig.test_non_text_value_raises) ... ok
+test_valid_file_returns_mapping (test_config.TestLoadConfig.test_valid_file_returns_mapping) ... ok
+test_custom_mapping_moves_file_to_custom_folder (test_config.TestOrganizeWithCustom.test_custom_mapping_moves_file_to_custom_folder) ... ok
+test_category_with_parent_folder_is_rejected (test_config_safety.TestConfigSafety.test_category_with_parent_folder_is_rejected) ... ok
+test_category_with_slash_is_rejected (test_config_safety.TestConfigSafety.test_category_with_slash_is_rejected) ... ok
+test_empty_category_is_rejected (test_config_safety.TestConfigSafety.test_empty_category_is_rejected) ... ok
+test_double_extension_goes_to_archives (test_edge_cases.TestEdgeCases.test_double_extension_goes_to_archives) ... ok
+test_dry_run_lists_each_planned_move (test_edge_cases.TestEdgeCases.test_dry_run_lists_each_planned_move) ... ok
+test_file_without_extension_goes_to_other (test_edge_cases.TestEdgeCases.test_file_without_extension_goes_to_other) ... ok
+test_missing_folder_raises_clear_error (test_edge_cases.TestEdgeCases.test_missing_folder_raises_clear_error) ... ok
+test_names_that_differ_only_in_case_both_survive (test_edge_cases.TestEdgeCases.test_names_that_differ_only_in_case_both_survive) ... ok
+test_running_twice_does_nothing_the_second_time (test_edge_cases.TestEdgeCases.test_running_twice_does_nothing_the_second_time) ... ok
+test_empty_folder_prints_zero_file_summary (test_empty_summary.TestEmptyFolderSummary.test_empty_folder_prints_zero_file_summary) ... ok
 test_document_extension (test_organize.TestCategoryFor.test_document_extension) ... ok
 test_double_extension_uses_last_part (test_organize.TestCategoryFor.test_double_extension_uses_last_part) ... ok
 test_image_extension (test_organize.TestCategoryFor.test_image_extension) ... ok
@@ -20,11 +44,15 @@ test_returns_summary_counts (test_organize_folder.TestOrganizeFolder.test_return
 test_subfolders_are_not_entered (test_organize_folder.TestOrganizeFolder.test_subfolders_are_not_entered) ... ok
 
 ----------------------------------------------------------------------
-Ran 19 tests in 0.008s
+Ran 43 tests in 0.056s
 
 OK
 
 $ python3 organize.py FOLDER --dry-run
+Would move notes.txt -> Documents/notes.txt
+Would move photo.JPG -> Images/photo.JPG
+Would move report.pdf -> Documents/report.pdf
+Would move song.mp3 -> Other/song.mp3
 Would organize 4 file(s):
   Documents: 2
   Images: 1
