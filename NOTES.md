@@ -44,3 +44,10 @@ A failing test ("red") gives you evidence. "I think it works" gives you only a b
     You can tell when you're done. Once the test goes green, you know your change caused it, because you saw the test go from red to green.
 
     It doesn't depend on your memory or confidence. Anyone can rerun it and get the same answer, which isn't true of your impression that the code works.
+    
+1. An extension is the part of a filename after the last dot. It tells the computer and the tool what kind of file it is. For example, in holiday.jpg the extension is jpg.
+2. A hidden file is one whose name starts with a dot, like .bashrc. If the tool moved them, it could break settings or programs that expect those files in a fixed place.
+3. The new file should get a numbered suffix, for example report.pdf becomes report_1.pdf. Overwriting is bad because the original file would be lost for good.
+4. When you move a file, it leaves the old place and exists only in the new one. When you copy it, the original stays where it was and a second copy is created.
+5. --dry-run protects me from moving files wrongly, because it only reports what would happen and changes nothing. I would use it when I run the tool on a folder for the first time, or when I want to check the plan before the real run.
+6. I use a practice folder because if my code has a bug, only throwaway files get messed up and my real files in ~/Downloads stay safe.
