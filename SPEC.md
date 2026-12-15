@@ -53,3 +53,6 @@ category subfolders based on their file extension.
 - Given --dry-run, no file moves, and the summary still prints.
 - Given an empty folder, the program prints a summary of zero files and
   does not crash.
+END
+- Given ___, after running, ___.
+- Given ___, after running, ___.
