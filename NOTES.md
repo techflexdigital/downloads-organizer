@@ -23,4 +23,24 @@ Physical laptop (Linux Mint)
   Fixed by installing VirtualBox 7.2 from Oracle's apt repository.
 
 ## What I learned
-(write this in your own words)
+VirtualBox is virtualization software, and Ubuntu Server is an operating system. Ubuntu Server usually runs on top of VirtualBox, as a guest inside a virtual machine.
+
+    VirtualBox: This is a cross-platform virtualization application. It lets one computer run several operating systems at once, each inside its own virtual machine. It is a "hosted" (type 2) hypervisor, so it needs an existing OS such as Windows, macOS or Linux underneath it.
+
+    Ubuntu Server: This is a Linux-based OS built for servers, with a focus on security, reliability and scalability.
+
+unique_path is called on the destination because that's where an overwrite could happen.
+
+The source path already points to the file being moved, so it always exists. Checking it would tell you nothing about whether the move is safe.
+
+The destination might already hold a file with the same name. A plain move would silently replace that file and lose its data. unique_path(dest) checks whether that path is taken. If it is, the function returns a free variant, usually by adding a suffix like file (1).txt. The move then goes to a name that can't collide with anything.
+
+A failing test ("red") gives you evidence. "I think it works" gives you only a belief.
+
+    The test can detect failure. A red result shows the test is capable of failing, so a later green means something. A test that has never failed might pass no matter what the code does.
+
+    You know what is missing. The failure names a specific behavior that is absent or wrong. It turns a vague feeling into a concrete, reproducible target.
+
+    You can tell when you're done. Once the test goes green, you know your change caused it, because you saw the test go from red to green.
+
+    It doesn't depend on your memory or confidence. Anyone can rerun it and get the same answer, which isn't true of your impression that the code works.
